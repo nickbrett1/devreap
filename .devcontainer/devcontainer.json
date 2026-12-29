@@ -3,7 +3,21 @@
   "image": "mcr.microsoft.com/devcontainers/python:3.12",
   "remoteUser": "vscode",
   "workspaceFolder": "/workspaces/devreap",
-  "postCreateCommand": "python3 -m pip install --user -e . pytest",
+  "runArgs": [
+    "--name",
+    "devreap-devcontainer",
+    "--sysctl",
+    "net.ipv6.conf.all.disable_ipv6=1",
+    "--cap-add=NET_ADMIN",
+    "--device=/dev/net/tun",
+    "--stop-timeout",
+    "30"
+  ],
+  "mounts": [
+    "source=devreap-tailscale-state,target=/var/lib/tailscale,type=volume"
+  ],
+  "postCreateCommand": "bash .devcontainer/post-create-setup.sh",
+  "postStartCommand": "bash /workspaces/devreap/.devcontainer/post-start-setup.sh",
   "customizations": {
     "vscode": {
       "extensions": [
